@@ -1,0 +1,185 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Global Warm Mode Color Theme */
+:root {
+  /* Warm Mode Colors - Cozy and inviting tones */
+  --warm-primary: #d2691e;        /* Chocolate/Orange */
+  --warm-primary-light: #f4a460;  /* Sandy Brown */
+  --warm-primary-dark: #a0522d;   /* Sienna */
+  
+  --warm-secondary: #cd853f;      /* Peru */
+  --warm-secondary-light: #deb887; /* Burlywood */
+  --warm-secondary-dark: #8b4513;  /* Saddle Brown */
+  
+  --warm-accent: #ff6347;         /* Tomato */
+  --warm-accent-light: #ffa07a;   /* Light Salmon */
+  --warm-accent-dark: #dc143c;    /* Crimson */
+  
+  --warm-background: #fdf5e6;     /* Old Lace */
+  --warm-background-alt: #f5deb3; /* Wheat */
+  --warm-surface: #fff8dc;        /* Cornsilk */
+  --warm-surface-hover: #faebd7;  /* Antique White */
+  
+  --warm-text: #2f1b14;           /* Dark Brown */
+  --warm-text-secondary: #5d4037; /* Brown */
+  --warm-text-muted: #8d6e63;     /* Light Brown */
+  
+  --warm-border: #d2b48c;         /* Tan */
+  --warm-border-light: #f0e68c;   /* Khaki */
+  
+  --warm-success: #228b22;        /* Forest Green */
+  --warm-warning: #ff8c00;        /* Dark Orange */
+  --warm-error: #b22222;          /* Fire Brick */
+  
+  /* Dark Mode Colors for Search Components */
+  --dark-bg: #1a1a1a;            /* Almost Black */
+  --dark-bg-secondary: #2d2d2d;   /* Dark Gray */
+  --dark-surface: #363636;        /* Medium Dark Gray */
+  --dark-surface-hover: #404040;  /* Lighter Dark Gray */
+  
+  --dark-text: #e0e0e0;           /* Light Gray */
+  --dark-text-secondary: #b0b0b0; /* Medium Light Gray */
+  --dark-text-muted: #888888;     /* Gray */
+  
+  --dark-primary: #4fc3f7;        /* Light Blue */
+  --dark-primary-hover: #29b6f6;  /* Medium Blue */
+  
+  --dark-border: #555555;         /* Dark Border */
+  --dark-border-light: #666666;   /* Lighter Border */
+  
+  --dark-accent: #81c784;         /* Light Green */
+  --dark-error: #f48fb1;          /* Light Pink */
+}
+
+/* Global warm mode base styling */
+body {
+  background: linear-gradient(135deg, var(--warm-background) 0%, var(--warm-background-alt) 100%);
+  color: var(--warm-text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+/* Warm mode card styling */
+.card, .recipe-card {
+  background: var(--warm-surface) !important;
+  border: 1px solid var(--warm-border) !important;
+  box-shadow: 0 4px 12px rgba(210, 105, 30, 0.1) !important;
+}
+
+.card:hover, .recipe-card:hover {
+  background: var(--warm-surface-hover) !important;
+  box-shadow: 0 6px 20px rgba(210, 105, 30, 0.15) !important;
+}
+
+/* Warm mode button styling */
+.btn-primary {
+  background: linear-gradient(135deg, var(--warm-primary) 0%, var(--warm-primary-dark) 100%) !important;
+  border-color: var(--warm-primary-dark) !important;
+  color: white !important;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--warm-primary-dark) 0%, var(--warm-secondary-dark) 100%) !important;
+  border-color: var(--warm-secondary-dark) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(210, 105, 30, 0.3) !important;
+}
+
+.btn-outline-secondary {
+  border-color: var(--warm-secondary) !important;
+  color: var(--warm-secondary-dark) !important;
+  background: transparent !important;
+}
+
+.btn-outline-secondary:hover {
+  background: var(--warm-secondary) !important;
+  border-color: var(--warm-secondary-dark) !important;
+  color: white !important;
+}
+
+/* Warm mode form controls */
+.form-control, .form-select {
+  background: var(--warm-surface) !important;
+  border: 2px solid var(--warm-border) !important;
+  color: var(--warm-text) !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--warm-primary) !important;
+  box-shadow: 0 0 0 3px rgba(210, 105, 30, 0.2) !important;
+  background: white !important;
+}
+
+/* Responsive Warm Mode Adjustments */
+@media (max-width: 768px) {
+  :root {
+    /* Adjust colors for smaller screens */
+    --warm-border: #e0c097;
+    --warm-surface: #fefbf3;
+  }
+  
+  body {
+    background: var(--warm-background);
+  }
+  
+  .app-title {
+    font-size: 2.2rem;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .app-title {
+    font-size: 1.8rem;
+    gap: 0.5rem;
+  }
+  
+  /* Make buttons more touch-friendly */
+  .btn {
+    min-height: 44px;
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+/* Dark mode search bar responsive adjustments */
+@media (max-width: 768px) {
+  .search-bar-container {
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+  
+  .search-input {
+    font-size: 1rem;
+    padding: 0.875rem 1.25rem;
+  }
+  
+  .search-btn.separated {
+    padding: 0.875rem 1.5rem;
+    margin-left: 0.5rem;
+    border-radius: 10px;
+  }
+  
+  .dropdown-container {
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .search-bar {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .search-btn.separated {
+    margin-left: 0;
+    width: 100%;
+  }
+  
+  .dropdown-item {
+    padding: 1.25rem;
+  }
+  
+  .recipe-name {
+    font-size: 1rem;
+  }
+}

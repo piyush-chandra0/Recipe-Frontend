@@ -1,0 +1,43 @@
+<div class="card-container">
+  <div class="card h-100 shadow card-recipe" (click)="onCardClick()" (keydown)="onKeyPress($event)" role="button" tabindex="0" [attr.aria-label]="'View details for ' + recipe.name">
+    <div class="card-image-wrapper">
+      <img 
+        [src]="recipe.image" 
+        [alt]="recipe.name"
+        class="card-img-top item-image"
+        loading="lazy"
+        onerror="this.src='/assets/images/recipe-placeholder.jpg'"
+      >
+    </div>
+    
+    <div class="card-body">
+      <h5 class="card-title" [title]="recipe.name">
+        {{ recipe.name }}
+      </h5>
+      
+      <div class="recipe-details">
+        <p class="card-text">
+          <span class="detail-label">Cuisine:</span> 
+          {{ recipe.cuisine || 'Not specified' }}
+        </p>
+        
+        <p class="card-text">
+          <span class="detail-label">Cook Time:</span> 
+          {{ recipe.cookTimeMinutes }} minutes
+        </p>
+        
+        <p class="card-text">
+          <span class="detail-label">Tags:</span> 
+          {{ getTagsDisplay() }}
+        </p>
+      </div>
+
+     <div class="rating">
+        <ng-container *ngFor="let star of getStarArray(); let i = index">
+          <i class="star" [class.filled]="i < recipe.rating">★</i>
+        </ng-container>
+        <span class="rating-text">({{ recipe.rating }}/5)</span>
+      </div>
+    </div>
+  </div>
+</div>

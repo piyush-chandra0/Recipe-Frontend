@@ -1,0 +1,87 @@
+<!-- Search Bar -->
+<div class="search-bar-container">
+  <div class="search-bar">
+    <div class="search-input-group">
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        class="form-control search-input"
+        (keyup.enter)="onSearch()"
+        (input)="onTyping()"
+        (focus)="onInputFocus()"
+        (blur)="onInputBlur()"
+        placeholder="Search recipes by name or cuisine"
+        autocomplete="off"
+        maxlength="100"
+      />
+      
+      <!-- Clear button -->
+      <button 
+        *ngIf="searchText.length > 0"
+        class="btn btn-outline-secondary clear-btn"
+        type="button" 
+        (click)="clearSearch()"
+        title="Clear search">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <!-- Separated Search Button -->
+    <button 
+      class="btn btn-primary search-btn separated" 
+      type="button" 
+      (click)="onSearch()"
+      [disabled]="searchText.trim().length === 0">
+      <span>Search</span>
+    </button>
+  </div>
+    <!-- Dropdown Results -->
+  <div class="dropdown-container" *ngIf="showDropdown || isLoadingDropdown">
+    <div class="dropdown-content" (mousedown)="onDropdownMouseDown()">
+      
+      <!-- Loading State -->
+      <div *ngIf="isLoadingDropdown" class="dropdown-loading">
+        <i class="fas fa-spinner fa-spin"></i>
+        <span>Searching recipes...</span>
+      </div>
+      
+      <!-- Error State -->
+      <div *ngIf="dropdownError && !isLoadingDropdown" class="dropdown-error">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>{{ dropdownError }}</span>
+      </div>      <!-- Results -->
+      <div *ngIf="!isLoadingDropdown && !dropdownError && dropdownResults.length > 0" class="dropdown-results">
+        <div 
+          *ngFor="let recipe of dropdownResults; trackBy: trackByRecipeId"
+          class="dropdown-item"
+          (click)="selectRecipe(recipe)"
+          [title]="recipe.name">
+          
+          <div class="recipe-info">
+            <div class="recipe-name">{{ recipe.name }}</div>
+            <div class="recipe-details">
+              <span class="recipe-id">ID: {{ recipe.id }}</span>
+              <span class="recipe-cuisine">{{ recipe.cuisine }}</span>
+            </div>
+          </div>
+          
+          <div class="recipe-meta">
+            <span class="cook-time">
+              <i class="fas fa-clock"></i>
+              {{ recipe.cookTimeMinutes }}min
+            </span>
+          </div>
+        </div>
+      </div>
+        <!-- No Results -->
+      <div *ngIf="!isLoadingDropdown && !dropdownError && dropdownResults.length === 0 && searchText.trim().length >= 3" class="dropdown-no-results">
+        <i class="fas fa-search"></i>
+        <div>
+          <div>No recipes found for "{{ searchText.trim() }}"</div>
+          <small style="opacity: 0.7; margin-top: 0.25rem; display: block;">Try a different search term or browse all recipes</small>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>

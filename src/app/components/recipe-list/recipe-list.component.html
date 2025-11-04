@@ -1,0 +1,99 @@
+<!-- Search Bar -->
+<app-recipe-search 
+  (search)="handleSearch($event)" 
+  (searchCleared)="onSearchCleared()"
+  (recipeSelected)="onRecipeSelected($event)">
+</app-recipe-search>
+
+<!-- Loading State -->
+<div *ngIf="isLoading" class="loading-container">
+  <div class="loading-spinner">
+    <i class="fas fa-spinner fa-spin"></i>
+    <p>Loading recipes...</p>
+  </div>
+</div>
+
+<!-- Error State -->
+<div *ngIf="error && !isLoading" class="error-container">
+  <div class="error-message">
+    <i class="fas fa-exclamation-triangle"></i>
+    <h3>Oops! Something went wrong</h3>
+    <p class="error-text">{{ error }}</p>
+    <p class="error-joke" *ngIf="errorJoke">{{ errorJoke }}</p>
+    <button class="btn btn-primary" (click)="retryLoadRecipes()">
+      <i class="fas fa-redo"></i>
+      Try Again
+    </button>
+  </div>
+</div>
+
+<!-- Filter Controls -->
+<div *ngIf="!isLoading && !error" class="filter-container">
+  <div class="filter-row">
+    <div class="filter-group">
+      <label for="sort-select">
+        <i class="fas fa-sort" aria-hidden="true"></i>
+        Sort by Cook Time:
+      </label>
+      <select 
+        id="sort-select"
+        [(ngModel)]="sortOrder" 
+        (change)="onSortChange()"
+        class="form-select">
+        <option value="asc">Shortest First</option>
+        <option value="desc">Longest First</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="tag-filter">
+        <i class="fas fa-tags" aria-hidden="true"></i>
+        Filter by Tag:
+      </label>
+      <input 
+        id="tag-filter"
+        type="text"
+        [(ngModel)]="tagFilter" 
+        (input)="onTagFilterChange()" 
+        placeholder="e.g., Salad, Dessert"
+        class="form-control tag-input"
+        autocomplete="off" />
+    </div>
+
+    <div class="filter-actions">
+      <button 
+        class="btn btn-outline-secondary" 
+        (click)="clearFilters()"
+        [disabled]="!tagFilter && sortOrder === 'asc'">
+        <i class="fas fa-times"></i>
+        Clear Filters
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Results Summary -->
+<div *ngIf="!isLoading && !error" class="results-summary">
+  <p class="results-count">
+    <i class="fas fa-utensils" aria-hidden="true"></i>
+    Showing {{ displayedRecipes.length }} recipe{{ displayedRecipes.length !== 1 ? 's' : '' }}
+  </p>
+</div>
+
+<!-- Recipe Cards Grid -->
+<div *ngIf="!isLoading && !error" class="recipe-grid">
+  <div 
+    *ngIf="displayedRecipes.length === 0" 
+    class="no-results">
+    <div class="no-results-content">
+      <i class="fas fa-search"></i>
+      <h3>No recipes found</h3>
+      <p>Try adjusting your search or filters</p>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <app-recipe-card *ngFor="let recipe of displayedRecipes;"
+    class="recipe-card-wrapper" [recipe]="recipe"></app-recipe-card>
+  </div>
+</div>
